@@ -21,15 +21,20 @@ class Student extends Model
         'desired_course',
         'lead_source',
         'other_lead_source',
+        'referral_by',
+        'agency_name',
         'last_qualification',
         'other_qualification',
         'score',
         'passed_year',
         'bachelor_type',
+        'target_qualification',
         'english_test_taken',
         'english_test_type',
         'other_english_test',
+        'english_test',
         'english_score',
+        'status',
         'photo'
     ];
 }

@@ -24,25 +24,21 @@ Route::post('/login', function (\Illuminate\Http\Request $request) {
     ], 401);
 });
 
-Route::post('/students', [\App\Http\Controllers\StudentController::class, 'store'])->name('students.store');
-
-// Test route to verify URL generation
-Route::get('/test-url', function() {
-    return response()->json([
-        'students_store_url' => route('students.store'),
-        'base_url' => url('/'),
-        'app_url' => config('app.url')
-    ]);
+// Add Student routes
+Route::get('/add-student', function () {
+    return view('students/add');
 });
+Route::get('/student-list', [\App\Http\Controllers\StudentController::class, 'index'])->name('students.list');
+Route::get('/students/{id}/edit', [\App\Http\Controllers\StudentController::class, 'edit'])->name('students.edit');
+Route::get('/students/{id}/profile', [\App\Http\Controllers\StudentController::class, 'profile'])->name('students.profile');
+Route::post('/students/{id}/update', [\App\Http\Controllers\StudentController::class, 'update'])->name('students.update');
+Route::delete('/students/{id}', [\App\Http\Controllers\StudentController::class, 'destroy'])->name('students.destroy');
+Route::post('/students/{id}/status', [\App\Http\Controllers\StudentController::class, 'updateStatus'])->name('students.updateStatus');
+Route::post('/add-student', [\App\Http\Controllers\StudentController::class, 'store'])->name('students.store');
 
 Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('frontend/index');
-    });
-    
-    
-    Route::get('/add-student', function () {
-        return view('students/add');
     });
     
     Route::get('/create-role', function (\Illuminate\Http\Request $request) {
@@ -138,6 +134,5 @@ Route::middleware('auth')->group(function () {
         \App\Models\Role::find($id)->delete();
         return response()->json(['success' => true, 'message' => 'Role deleted successfully!']);
     });
-    
 
 });

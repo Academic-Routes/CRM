@@ -98,6 +98,7 @@
                     </a>
                     <ul class="sub-menu" aria-expanded="false">
                         <li><a href="/add-student">Add Student</a></li>
+                        <li><a href="/student-list">Student List</a></li>
                     </ul>
                 </li>
 
